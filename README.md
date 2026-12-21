@@ -83,5 +83,5 @@ To ground our spatial database thresholds and analysis methodology in peer-revie
 ## 8. Project Roadmap
 - [x] **Dec 8:** GitHub repository setup, UN SDGs investigation, problem definition, legal/ethical analysis, and requirements specification.
 - [ ] **Dec 15:** Entity-Relationship (ER) diagram (5+ entities) and 3 UML diagrams (Class, Use-Case, Sequence/State-Machine).
-- [ ] **Dec 22:** GeoPackage to PostGIS migration via QGIS DB Manager, insertion of 200+ artificial records, and execution of 5+ spatial/analytical queries.
+- [ ] **Dec 22:** GeoPackage to PostGIS migration via QGIS DB Manager, insertion of 200+ artificial records per table, and execution of 5+ spatial/analytical queries.
 - [ ] **Dec 27:** Final engineering report submission (max 10 pages) on Hadi.
