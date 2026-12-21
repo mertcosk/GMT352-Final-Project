@@ -20,7 +20,7 @@ This geospatial engineering process directly contributes to the following United
 * **SDG 11 – Sustainable Cities and Communities (Target 11.2):** By analyzing public transit accessibility and slope barriers, the system supports safe, affordable, accessible, and sustainable transport systems for all campus users, particularly persons with disabilities.
 * **SDG 13 – Climate Action (Target 13.2):** Improving public transit efficiency and walkability encourages a modal shift from private vehicles to public buses, helping reduce campus-wide carbon emissions.
 * **SDG 9 – Industry, Innovation, and Infrastructure (Target 9.1):** Provides data-driven insights for developing resilient and inclusive campus transit infrastructure.
-
+* **Measuring SDG Indicators:** This system directly supports measuring **UN SDG Indicator 11.2.1** (*Proportion of population that has convenient access to public transport, by sex, age and persons with disabilities*) by calculating the ratio of campus buildings/zones within a 400-meter low-slope (≤ 6%) buffer of EGO bus stops.
 ---
 
 ## 3. Stakeholders (Actors) and System Services
@@ -69,10 +69,18 @@ This geospatial engineering process directly contributes to the following United
 * **Single-File Structure:** Unlike Shapefiles (which require at least `.shp`, `.shx`, `.dbf`, and `.prj` files), GeoPackage stores all data, metadata, and spatial indexes inside a single SQLite container, eliminating the risk of missing sidecar files.
 * **No Field Name or Size Limits:** Shapefiles truncate attribute column names to 10 characters and have a 2 GB file size limit, whereas GeoPackage supports full-length descriptive column names, UTF-8 characters (critical for Turkish place names), and much larger datasets.
 * **Multi-Layer & Raster Support:** A single `.gpkg` file can store multiple vector layers alongside raster tiles, simplifying project organization before importing into PostGIS via QGIS DB Manager.
+---  
+## 7. Scopus Literature Review
+To ground our spatial database thresholds and analysis methodology in peer-reviewed research, the following Scopus-indexed study was reviewed:
 
+* **Reference:** El-Geneidy, A., Grimsrud, M., Wasfi, R., Tétreault, P., & Surprenant-Legault, J. (2014). *New evidence on walking distances to transit stops: Identifying redundancies and gaps using variable service areas.* Transportation, 41(1), 193–210. (Indexed in Scopus)
+* **Key Findings:** The study demonstrates that traditional fixed Euclidean buffers (e.g., a uniform 400 m radius) often overestimate or misrepresent actual public transit accessibility because pedestrian willingness to walk varies based on real-world environmental and infrastructure conditions. It highlights the importance of identifying underserved gaps and redundant stops using spatial service area analysis.
+* **How Findings Are Utilized in Our Design:** 
+  * In **FR2 (Proximity & Coverage Analysis)**, we use the 400-meter threshold as a baseline benchmark while evaluating actual campus zone coverage against Beytepe polygons.
+  * In **FR3 (Terrain & Slope Assessment)**, we extend this concept by incorporating elevation data from the Türkiye DEM to account for slope barriers, ensuring that steep pedestrian segments are flagged as reduced-accessibility corridors rather than treated equally to flat routes.
 ---
 
-## 7. Project Roadmap
+## 8. Project Roadmap
 - [x] **Dec 8:** GitHub repository setup, UN SDGs investigation, problem definition, legal/ethical analysis, and requirements specification.
 - [ ] **Dec 15:** Entity-Relationship (ER) diagram (5+ entities) and 3 UML diagrams (Class, Use-Case, Sequence/State-Machine).
 - [ ] **Dec 22:** GeoPackage to PostGIS migration via QGIS DB Manager, insertion of 200+ artificial records, and execution of 5+ spatial/analytical queries.
