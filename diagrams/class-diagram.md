@@ -1,6 +1,8 @@
+# Class Diagram
+
+```mermaid
 classDiagram
     class SpatialFeature {
-        <<abstract>>
         +int id
         +string name
         +geometry geom
@@ -33,10 +35,10 @@ classDiagram
         +int alightingCount
     }
 
-    SpatialFeature <|-- BusStop : Inheritance
-    SpatialFeature <|-- CampusZone : Inheritance
-    SpatialFeature <|-- PedestrianSegment : Inheritance
-    BusStop o-- StopUsageLog : Aggregation
-    CampusZone "1" -- "*" PedestrianSegment : connects
-    BusStop "1" -- "*" PedestrianSegment : links
+    SpatialFeature <|-- BusStop : IS-A
+    SpatialFeature <|-- CampusZone : IS-A
+    SpatialFeature <|-- PedestrianSegment : IS-A
+    BusStop o-- StopUsageLog : HAS-A
+    CampusZone "1" --> "*" PedestrianSegment : connects
+    BusStop "1" --> "*" PedestrianSegment : links
     BusStop "*" -- "*" BusLine : served by
